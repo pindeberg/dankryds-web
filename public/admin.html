@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>DanKryds – Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
+    .hidden { display: none; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
+    .card.resolved { opacity: 0.55; }
+    .meta { font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
+    .actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
+    input, button { padding: 0.5rem 0.75rem; font-size: 1rem; }
+    form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 340px; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <div id="login-view">
+    <h1>DanKryds Admin</h1>
+    <form id="login-form">
+      <input type="email" id="email" placeholder="Admin-email" required>
+      <input type="password" id="password" placeholder="Kodeord" required>
+      <button type="submit">Log ind</button>
+      <p id="login-error" class="error"></p>
+    </form>
+  </div>
+
+  <div id="admin-view" class="hidden">
+    <div class="topbar">
+      <h1>Fejlindberetninger</h1>
+      <div>
+        <button id="refresh-btn">Opdatér</button>
+        <button id="logout-btn">Log ud</button>
+      </div>
+    </div>
+    <p id="status-msg"></p>
+    <div id="reports-list"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://tdelwbrvfpddbdggiqab.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Lqvdbz7PaVAGe3Mgd2ctXg_g68Eq-EK';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const loginView = document.getElementById('login-view');
+    const adminView = document.getElementById('admin-view');
+    const loginError = document.getElementById('login-error');
+    const statusMsg = document.getElementById('status-msg');
+    const reportsList = document.getElementById('reports-list');
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+    );
+
+    async function checkSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      loginView.classList.toggle('hidden', !!session);
+      adminView.classList.toggle('hidden', !session);
+      if (session) loadReports();
+    }
+
+    async function loadReports() {
+      statusMsg.textContent = 'Henter...';
+      const { data, error } = await sb
+        .from('clue_reports')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        statusMsg.textContent = 'Fejl: ' + error.message;
+        return;
+      }
+
+      statusMsg.textContent = `${data.length} indberetning(er)`;
+      reportsList.innerHTML = data.map((row) => {
+        const isResolved = row.status === 'resolved';
+        const date = row.created_at ? new Date(row.created_at).toLocaleString('da-DK') : '';
+        const fields = Object.entries(row)
+          .filter(([k]) => !['id', 'created_at', 'status'].includes(k))
+          .map(([k, v]) => `<div><strong>${esc(k)}:</strong> ${esc(v)}</div>`)
+          .join('');
+
+        return `
+          <div class="card ${isResolved ? 'resolved' : ''}">
+            <div class="meta">#${esc(row.id)} · ${esc(date)} · Status: <strong>${esc(row.status ?? 'ny')}</strong></div>
+            ${fields}
+            <div class="actions">
+              ${'status' in row ? `<button onclick="toggleStatus('${esc(row.id)}', '${isResolved ? 'open' : 'resolved'}')">${isResolved ? 'Genåbn' : 'Markér løst'}</button>` : ''}
+              <button onclick="deleteReport('${esc(row.id)}')">Slet</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleStatus = async (id, nextStatus) => {
+      const { error } = await sb.from('clue_reports').update({ status: nextStatus }).eq('id', id);
+      if (error) alert(error.message);
+      else loadReports();
+    };
+
+    window.deleteReport = async (id) => {
+      if (!confirm('Slet denne indberetning permanent?')) return;
+      const { error } = await sb.from('clue_reports').delete().eq('id', id);
+      if (error) alert(error.message);
+      else loadReports();
+    };
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.textContent = '';
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('email').value,
+        password: document.getElementById('password').value
+      });
+      if (error) loginError.textContent = error.message;
+      else checkSession();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await sb.auth.signOut();
+      checkSession();
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', loadReports);
+    checkSession();
+  </script>
+</body>
+</html>

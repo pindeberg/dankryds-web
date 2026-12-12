@@ -1,0 +1,15 @@
+# Cloudflare Wrangler cache og midlertidige filer
+.wrangler/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Lokale miljøvariabler og hemmeligheder
+.env
+.env.*
+.dev.vars
+
+# Operativsystem og editor
+.DS_Store
+Thumbs.db

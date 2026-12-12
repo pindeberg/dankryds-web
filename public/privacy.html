@@ -4,10 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privatlivspolitik – DanKryds</title>
+  <script>
+    (function () {
+      const t = localStorage.getItem('dankryds-theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
 </head>
 <body>
   <main class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html">DanKryds</a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Hovedmenu">
+          <a href="index.html">Forside</a>
+          <a href="privacy.html" aria-current="page">Privatliv</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Vælg farvetema">
+          <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-value="light" aria-pressed="false">Lys</button>
+          <button type="button" data-theme-value="dark" aria-pressed="false">Mørk</button>
+        </div>
+      </div>
+    </header>
+
     <h1>Privatlivspolitik for DanKryds</h1>
     <p><em>Sidst opdateret: December 2026</em></p>
 
@@ -18,9 +42,11 @@
     <p>Appen henter daglige krydsord og ordbogsopdateringer fra vores server. Hvis du indsender en fejlrapport på en ledetråd, sendes kun selve rapporten uden personlige data.</p>
 
     <h2>3. Kontakt</h2>
-    <p>Har du spørgsmål til privatlivspolitikken, kan du skrive til <a href="mailto:support@ditdomæne.dk">support@ditdomæne.dk</a>.</p>
+    <p>Har du spørgsmål til privatlivspolitikken, kan du skrive til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a>.</p>
 
-    <p><a href="index.html">← Tilbage til forsiden</a></p>
+    <footer>
+      <p><a href="index.html">← Tilbage til forsiden</a></p>
+    </footer>
   </main>
 </body>
 </html>

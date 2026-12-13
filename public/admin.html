@@ -6,75 +6,177 @@
   <meta name="robots" content="noindex, nofollow">
   <title>DanKryds – Admin</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      const t = localStorage.getItem('dankryds-theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --border: #e2e6ec;
-      --text: #1c2430;
-      --muted: #647082;
-      --accent: #2563eb;
-      --danger: #dc2626;
-      --open-bg: #fef3c7;
-      --open-fg: #92400e;
-      --done-bg: #dcfce7;
-      --done-fg: #166534;
+      --danger: #b91c1c;
+      --danger-border: #dfa8a8;
+      --danger-hover: rgba(185, 28, 28, 0.08);
+      --open-bg: #f3e2b3;
+      --open-fg: #7a4f0a;
+      --done-bg: #d4ebd9;
+      --done-fg: #1b5e36;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 2rem 1rem;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      line-height: 1.45;
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --danger: #f87171;
+        --danger-border: #6e2d2d;
+        --danger-hover: rgba(248, 113, 113, 0.14);
+        --open-bg: rgba(197, 155, 72, 0.22);
+        --open-fg: #ecc678;
+        --done-bg: rgba(52, 211, 153, 0.18);
+        --done-fg: #6ee7b7;
+      }
     }
-    .wrap { max-width: 860px; margin: 0 auto; }
+
+    :root[data-theme="dark"] {
+      --danger: #f87171;
+      --danger-border: #6e2d2d;
+      --danger-hover: rgba(248, 113, 113, 0.14);
+      --open-bg: rgba(197, 155, 72, 0.22);
+      --open-fg: #ecc678;
+      --done-bg: rgba(52, 211, 153, 0.18);
+      --done-fg: #6ee7b7;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
     .hidden { display: none !important; }
+
+    .admin-topbar {
+      margin-bottom: 2rem;
+    }
+
+    .brand-tag {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      margin-left: 0.45rem;
+      vertical-align: middle;
+    }
 
     /* Login */
     #login-view {
-      max-width: 360px;
-      margin: 5rem auto;
-      background: var(--card);
+      max-width: 380px;
+      margin: 4rem auto;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.75rem;
+      box-shadow: var(--shadow);
     }
-    #login-view h1 { margin: 0 0 1.25rem; font-size: 1.35rem; }
-    form { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    #login-view h1 {
+      margin: 0 0 1.25rem;
+      font-size: 1.4rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
     input {
       padding: 0.6rem 0.75rem;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: inherit;
       font-size: 0.95rem;
     }
 
-    /* Buttons */
-    button {
+    input::placeholder {
+      color: var(--muted);
+    }
+
+    input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Buttons (undgå at ramme .theme-switch knapper) */
+    .wrap button:not([data-theme-value]) {
       padding: 0.5rem 0.85rem;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--card);
+      border-radius: 8px;
+      background: var(--surface-elevated);
       color: var(--text);
+      font-family: inherit;
       font-size: 0.9rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    button:hover { background: #eef1f5; }
-    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    button.primary:hover { background: #1d4ed8; }
-    button.danger { color: var(--danger); border-color: #fecaca; }
-    button.danger:hover { background: #fef2f2; }
 
-    /* Header & filters */
-    .topbar {
+    .wrap button:not([data-theme-value]):hover {
+      border-color: var(--accent);
+    }
+
+    .wrap button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .wrap button.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .wrap button.danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .wrap button.danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger);
+    }
+
+    /* Admin header & filters */
+    .admin-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
     }
-    .topbar h1 { margin: 0; font-size: 1.4rem; }
+
+    .admin-head h1 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+
+    .admin-head-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -83,23 +185,37 @@
       gap: 0.75rem;
       margin-bottom: 1.25rem;
     }
-    .filters { display: flex; gap: 0.4rem; }
-    .filters button.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-    #search { width: 220px; }
 
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 0.75rem;
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
-    .card.resolved { opacity: 0.65; }
+
+    .wrap .filters button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    #search {
+      width: 240px;
+    }
+
+    /* Report cards */
+    .report-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .report-card.resolved {
+      opacity: 0.65;
+    }
+
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -109,14 +225,23 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+
     .badge {
-      padding: 0.15rem 0.55rem;
+      padding: 0.15rem 0.6rem;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 600;
     }
-    .badge.open { background: var(--open-bg); color: var(--open-fg); }
-    .badge.resolved { background: var(--done-bg); color: var(--done-fg); }
+
+    .badge.open {
+      background: var(--open-bg);
+      color: var(--open-fg);
+    }
+
+    .badge.resolved {
+      background: var(--done-bg);
+      color: var(--done-fg);
+    }
 
     .fields {
       display: grid;
@@ -124,8 +249,17 @@
       gap: 0.3rem 0.75rem;
       font-size: 0.93rem;
     }
-    .field-key { color: var(--muted); font-weight: 500; word-break: break-word; }
-    .field-val { word-break: break-word; white-space: pre-wrap; }
+
+    .field-key {
+      color: var(--muted);
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .field-val {
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
 
     .actions {
       margin-top: 0.9rem;
@@ -134,20 +268,50 @@
       display: flex;
       gap: 0.5rem;
     }
-    .error { color: var(--danger); font-size: 0.9rem; margin: 0.25rem 0 0; }
-    .empty { color: var(--muted); text-align: center; padding: 2rem 0; }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.9rem;
+      margin: 0.25rem 0 0;
+    }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem 0;
+    }
 
     @media (max-width: 560px) {
-      .fields { grid-template-columns: 1fr; gap: 0.15rem; }
-      .field-key { margin-top: 0.4rem; font-size: 0.8rem; }
-      #search { width: 100%; }
+      .fields {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+      .field-key {
+        margin-top: 0.4rem;
+        font-size: 0.8rem;
+      }
+      #search {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <header class="topbar admin-topbar">
+      <div>
+        <a class="brand" href="index.html">DanKryds</a>
+        <span class="brand-tag">Admin</span>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Vælg farvetema">
+        <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-value="light" aria-pressed="false">Lys</button>
+        <button type="button" data-theme-value="dark" aria-pressed="false">Mørk</button>
+      </div>
+    </header>
+
     <div id="login-view">
-      <h1>DanKryds Admin</h1>
+      <h1>Log ind</h1>
       <form id="login-form">
         <input type="email" id="email" placeholder="Admin-email" required>
         <input type="password" id="password" placeholder="Kodeord" required>
@@ -157,9 +321,9 @@
     </div>
 
     <div id="admin-view" class="hidden">
-      <div class="topbar">
+      <div class="admin-head">
         <h1>Fejlindberetninger</h1>
-        <div>
+        <div class="admin-head-actions">
           <button id="refresh-btn">Opdatér</button>
           <button id="logout-btn">Log ud</button>
         </div>
@@ -168,151 +332,3 @@
       <div class="toolbar">
         <div class="filters">
           <button data-filter="open" class="active">Åbne (<span id="count-open">0</span>)</button>
-          <button data-filter="resolved">Løste (<span id="count-resolved">0</span>)</button>
-          <button data-filter="all">Alle (<span id="count-all">0</span>)</button>
-        </div>
-        <input type="search" id="search" placeholder="Søg i indberetninger...">
-      </div>
-
-      <p id="status-msg" class="error"></p>
-      <div id="reports-list"></div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = 'https://tdelwbrvfpddbdggiqab.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_Lqvdbz7PaVAGe3Mgd2ctXg_g68Eq-EK';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const loginView = document.getElementById('login-view');
-    const adminView = document.getElementById('admin-view');
-    const loginError = document.getElementById('login-error');
-    const statusMsg = document.getElementById('status-msg');
-    const reportsList = document.getElementById('reports-list');
-    const searchInput = document.getElementById('search');
-
-    let allReports = [];
-    let activeFilter = 'open';
-
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
-    );
-
-    async function checkSession() {
-      const { data: { session } } = await sb.auth.getSession();
-      loginView.classList.toggle('hidden', !!session);
-      adminView.classList.toggle('hidden', !session);
-      if (session) loadReports();
-    }
-
-    async function loadReports() {
-      statusMsg.textContent = '';
-      reportsList.innerHTML = '<div class="empty">Henter...</div>';
-      const { data, error } = await sb
-        .from('clue_reports')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        statusMsg.textContent = 'Fejl: ' + error.message;
-        reportsList.innerHTML = '';
-        return;
-      }
-
-      allReports = data;
-      render();
-    }
-
-    function render() {
-      const openCount = allReports.filter((r) => r.status !== 'resolved').length;
-      const resolvedCount = allReports.length - openCount;
-      document.getElementById('count-open').textContent = openCount;
-      document.getElementById('count-resolved').textContent = resolvedCount;
-      document.getElementById('count-all').textContent = allReports.length;
-
-      const q = searchInput.value.trim().toLowerCase();
-      const visible = allReports.filter((row) => {
-        const isResolved = row.status === 'resolved';
-        if (activeFilter === 'open' && isResolved) return false;
-        if (activeFilter === 'resolved' && !isResolved) return false;
-        if (q && !JSON.stringify(row).toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      if (!visible.length) {
-        reportsList.innerHTML = '<div class="empty">Ingen indberetninger matcher filteret.</div>';
-        return;
-      }
-
-      reportsList.innerHTML = visible.map((row) => {
-        const isResolved = row.status === 'resolved';
-        const date = row.created_at ? new Date(row.created_at).toLocaleString('da-DK') : '';
-        const fields = Object.entries(row)
-          .filter(([k]) => !['id', 'created_at', 'status'].includes(k))
-          .map(([k, v]) => `<div class="field-key">${esc(k)}</div><div class="field-val">${esc(v)}</div>`)
-          .join('');
-
-        return `
-          <div class="card ${isResolved ? 'resolved' : ''}">
-            <div class="card-head">
-              <span>#${esc(row.id)} · ${esc(date)}</span>
-              <span class="badge ${isResolved ? 'resolved' : 'open'}">${isResolved ? 'Løst' : 'Åben'}</span>
-            </div>
-            <div class="fields">${fields}</div>
-            <div class="actions">
-              <button onclick="toggleStatus('${esc(row.id)}', '${isResolved ? 'open' : 'resolved'}')">
-                ${isResolved ? 'Genåbn' : 'Markér løst'}
-              </button>
-              <button class="danger" onclick="deleteReport('${esc(row.id)}')">Slet</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.toggleStatus = async (id, nextStatus) => {
-      const { error } = await sb.from('clue_reports').update({ status: nextStatus }).eq('id', id);
-      if (error) alert(error.message);
-      else loadReports();
-    };
-
-    window.deleteReport = async (id) => {
-      if (!confirm('Slet denne indberetning permanent?')) return;
-      const { error } = await sb.from('clue_reports').delete().eq('id', id);
-      if (error) alert(error.message);
-      else loadReports();
-    };
-
-    document.querySelectorAll('.filters button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filters button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
-        render();
-      });
-    });
-
-    searchInput.addEventListener('input', render);
-
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      loginError.textContent = '';
-      const { error } = await sb.auth.signInWithPassword({
-        email: document.getElementById('email').value,
-        password: document.getElementById('password').value
-      });
-      if (error) loginError.textContent = error.message;
-      else checkSession();
-    });
-
-    document.getElementById('logout-btn').addEventListener('click', async () => {
-      await sb.auth.signOut();
-      checkSession();
-    });
-
-    document.getElementById('refresh-btn').addEventListener('click', loadReports);
-    checkSession();
-  </script>
-</body>
-</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om DanKryds – Daglige danske pilkryds til Android</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Læs om tankerne bag DanKryds, de danske sprogkilder og teknologien bag appen.">
+  <script>
+    (function () {
+      const t = localStorage.getItem('dankryds-theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html">DanKryds</a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Hovedmenu">
+          <a href="index.html">Forside</a>
+          <a href="about.html" aria-current="page">Om</a>
+          <a href="privacy.html">Privatliv</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Vælg farvetema">
+          <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-value="light" aria-pressed="false">Lys</button>
+          <button type="button" data-theme-value="dark" aria-pressed="false">Mørk</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" style="margin-bottom: 2.5rem;">
+      <h1>Om DanKryds</h1>
+      <p class="lead">Skabt ud fra ønsket om en dansk krydsordsapp uden støj, blinkende reklamer og tilfældige maskinoversættelser.</p>
+    </section>
+
+    <section class="features" style="grid-template-columns: 1fr; margin-bottom: 2.5rem;">
+      <div class="card">
+        <h2>Tanken bag appen</h2>
+        <p>En god pilkryds handler om ro, fordybelse og glæden ved det danske sprog. DanKryds er bygget fra bunden til at give en hurtig og behagelig oplevelse på Android, hvor opmærksomheden får lov til at blive på ordene og ledetrådene – både i dagslys og om aftenen.</p>
+      </div>
+
+      <div class="card">
+        <h2>Sproglige kilder og ordbog</h2>
+        <p style="margin-bottom: 0.75rem;">Kernen i DanKryds er en specialbygget dansk krydsordsordbog med titusindvis af kvalitetssikrede ord- og ledetrådspar. Ordbogen bygger på anerkendte danske sprogdata og bidrag:</p>
+        <ul>
+          <li><strong>Det Centrale Ordregister (COR / COR.SEM):</strong> Grundlag for bøjningsformer, ordklasser og semantiske oplysninger.</li>
+          <li><strong>DanNet:</strong> Dansk leksikalsk-semantisk ordnet brugt til betydningsrelationer og overbegreber.</li>
+          <li><strong>Samarbejde og bidrag:</strong> Kuraterede danske ordpar og inspiration fra bl.a. <a href="https://krydsordsvar.dk" target="_blank" rel="noopener">krydsordsvar.dk</a> samt indberetninger fra brugere.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Teknologien og værktøjerne bag</h2>
+        <p style="margin-bottom: 0.75rem;">DanKryds kombinerer moderne app-udvikling med automatiseret databehandling og AI-støttet kvalitetssikring:</p>
+        <ul>
+          <li><strong>Googles udviklerværktøjer:</strong> Udviklet i <em>Android Studio</em> med <em>Kotlin</em> og <em>Jetpack Compose</em> for en hurtig og moderne brugerflade.</li>
+          <li><strong>Data og krydsordsmotor:</strong> <em>Python</em> til sprogbehandling og generering af krydsord samt <em>SQLite</em> til hurtig lokal offline-ordbog i appen.</li>
+          <li><strong>Drift og infrastruktur:</strong> <em>GitHub</em> og <em>GitHub Actions</em> til versionsstyring og automatisk opbygning af daglige opgaver, <em>Supabase</em> til synkronisering og fejlindberetninger samt <em>Cloudflare Workers</em> til hosting af DanKryds.dk.</li>
+          <li><strong>AI-assistance:</strong> Generativ AI er brugt som aktiv sparringspartner til kodearkitektur, fejlsøgning samt sproglig validering og finpudsning af ledetråde.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>Har du ris, ros eller forslag til nye ledetråde? Skriv til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a></p>
+      <p><a href="index.html">← Tilbage til forsiden</a></p>
+    </footer>
+  </main>
+</body>
+</html>

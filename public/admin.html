@@ -117,7 +117,7 @@
       outline-offset: 1px;
     }
 
-    /* Buttons (undgå at ramme .theme-switch knapper) */
+    /* Buttons */
     .wrap button:not([data-theme-value]) {
       padding: 0.5rem 0.85rem;
       border: 1px solid var(--border);
@@ -133,6 +133,11 @@
 
     .wrap button:not([data-theme-value]):hover {
       border-color: var(--accent);
+    }
+
+    .wrap button:disabled {
+      opacity: 0.6;
+      cursor: wait;
     }
 
     .wrap button.primary {
@@ -273,6 +278,7 @@
       color: var(--danger);
       font-size: 0.9rem;
       margin: 0.25rem 0 0;
+      word-break: break-word;
     }
 
     .empty {
@@ -313,10 +319,10 @@
     <div id="login-view">
       <h1>Log ind</h1>
       <form id="login-form">
-        <input type="email" id="email" placeholder="Admin-email" required>
-        <input type="password" id="password" placeholder="Kodeord" required>
-        <button type="submit" class="primary">Log ind</button>
-        <p id="login-error" class="error"></p>
+        <input type="email" id="email" placeholder="Admin-email" autocomplete="username" required>
+        <input type="password" id="password" placeholder="Kodeord" autocomplete="current-password" required>
+        <button type="submit" id="login-btn" class="primary">Log ind</button>
+        <p id="login-error" class="error" aria-live="polite"></p>
       </form>
     </div>
 
@@ -332,3 +338,211 @@
       <div class="toolbar">
         <div class="filters">
           <button data-filter="open" class="active">Åbne (<span id="count-open">0</span>)</button>
+          <button data-filter="resolved">Løste (<span id="count-resolved">0</span>)</button>
+          <button data-filter="all">Alle (<span id="count-all">0</span>)</button>
+        </div>
+        <input type="search" id="search" placeholder="Søg i indberetninger...">
+      </div>
+
+      <p id="status-msg" class="error" aria-live="polite"></p>
+      <div id="reports-list"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const loginView = document.getElementById('login-view');
+    const adminView = document.getElementById('admin-view');
+    const loginForm = document.getElementById('login-form');
+    const loginBtn = document.getElementById('login-btn');
+    const loginError = document.getElementById('login-error');
+    const statusMsg = document.getElementById('status-msg');
+    const reportsList = document.getElementById('reports-list');
+    const searchInput = document.getElementById('search');
+
+    function showError(msg) {
+      const target = adminView.classList.contains('hidden') ? loginError : statusMsg;
+      target.textContent = msg;
+    }
+
+    // Fang uventede script- og promise-fejl direkte på siden
+    window.addEventListener('error', (e) => {
+      showError('Script-fejl: ' + (e.message || 'Ukendt fejl'));
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const reason = e.reason?.message || String(e.reason || 'Ukendt fejl');
+      showError('Fejl: ' + reason);
+    });
+
+    const SUPABASE_URL = 'https://tdelwbrvfpddbdggiqab.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Lqvdbz7PaVAGe3Mgd2ctXg_g68Eq-EK';
+    let sb = null;
+    let allReports = [];
+    let activeFilter = 'open';
+
+    // Kobl login-form på med det samme, så siden aldrig reloader ved submit
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.textContent = '';
+
+      if (!sb) {
+        loginError.textContent = 'Supabase er ikke indlæst. Tjek om cdn.jsdelivr.net blokeres af browser eller DNS.';
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Logger ind...';
+      try {
+        const { error } = await sb.auth.signInWithPassword({
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value
+        });
+        if (error) {
+          loginError.textContent = 'Login-fejl: ' + error.message;
+        } else {
+          await checkSession();
+        }
+      } catch (err) {
+        loginError.textContent = 'Netværks-/script-fejl: ' + (err.message || err);
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Log ind';
+      }
+    });
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+    );
+
+    async function checkSession() {
+      if (!sb) return;
+      try {
+        const { data: { session }, error } = await sb.auth.getSession();
+        if (error) {
+          showError('Session-fejl: ' + error.message);
+          return;
+        }
+        loginView.classList.toggle('hidden', !!session);
+        adminView.classList.toggle('hidden', !session);
+        if (session) loadReports();
+      } catch (err) {
+        showError('Kunne ikke tjekke session: ' + (err.message || err));
+      }
+    }
+
+    async function loadReports() {
+      statusMsg.textContent = '';
+      reportsList.innerHTML = '<div class="empty">Henter...</div>';
+      try {
+        const { data, error } = await sb
+          .from('clue_reports')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          statusMsg.textContent = 'Fejl: ' + error.message;
+          reportsList.innerHTML = '';
+          return;
+        }
+
+        allReports = data || [];
+        render();
+      } catch (err) {
+        statusMsg.textContent = 'Netværksfejl: ' + (err.message || err);
+        reportsList.innerHTML = '';
+      }
+    }
+
+    function render() {
+      const openCount = allReports.filter((r) => r.status !== 'resolved').length;
+      const resolvedCount = allReports.length - openCount;
+      document.getElementById('count-open').textContent = openCount;
+      document.getElementById('count-resolved').textContent = resolvedCount;
+      document.getElementById('count-all').textContent = allReports.length;
+
+      const q = searchInput.value.trim().toLowerCase();
+      const visible = allReports.filter((row) => {
+        const isResolved = row.status === 'resolved';
+        if (activeFilter === 'open' && isResolved) return false;
+        if (activeFilter === 'resolved' && !isResolved) return false;
+        if (q && !JSON.stringify(row).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!visible.length) {
+        reportsList.innerHTML = '<div class="empty">Ingen indberetninger matcher filteret.</div>';
+        return;
+      }
+
+      reportsList.innerHTML = visible.map((row) => {
+        const isResolved = row.status === 'resolved';
+        const date = row.created_at ? new Date(row.created_at).toLocaleString('da-DK') : '';
+        const fields = Object.entries(row)
+          .filter(([k]) => !['id', 'created_at', 'status'].includes(k))
+          .map(([k, v]) => `<div class="field-key">${esc(k)}</div><div class="field-val">${esc(v)}</div>`)
+          .join('');
+
+        return `
+          <div class="report-card ${isResolved ? 'resolved' : ''}">
+            <div class="card-head">
+              <span>#${esc(row.id)} · ${esc(date)}</span>
+              <span class="badge ${isResolved ? 'resolved' : 'open'}">${isResolved ? 'Løst' : 'Åben'}</span>
+            </div>
+            <div class="fields">${fields}</div>
+            <div class="actions">
+              <button onclick="toggleStatus('${esc(row.id)}', '${isResolved ? 'open' : 'resolved'}')">
+                ${isResolved ? 'Genåbn' : 'Markér løst'}
+              </button>
+              <button class="danger" onclick="deleteReport('${esc(row.id)}')">Slet</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleStatus = async (id, nextStatus) => {
+      const { error } = await sb.from('clue_reports').update({ status: nextStatus }).eq('id', id);
+      if (error) showError(error.message);
+      else loadReports();
+    };
+
+    window.deleteReport = async (id) => {
+      if (!confirm('Slet denne indberetning permanent?')) return;
+      const { error } = await sb.from('clue_reports').delete().eq('id', id);
+      if (error) showError(error.message);
+      else loadReports();
+    };
+
+    document.querySelectorAll('.filters button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filters button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      if (!sb) return;
+      await sb.auth.signOut();
+      checkSession();
+    });
+
+    document.getElementById('refresh-btn').addEventListener('click', loadReports);
+
+    // Initialisér Supabase sikkert
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      loginError.textContent = 'Supabase-biblioteket kunne ikke indlæses (tjek om cdn.jsdelivr.net blokeres).';
+    } else {
+      try {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        checkSession();
+      } catch (err) {
+        loginError.textContent = 'Supabase-init-fejl: ' + (err.message || err);
+      }
+    }
+  </script>
+</body>
+</html>

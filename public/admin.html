@@ -98,7 +98,7 @@
       gap: 0.75rem;
     }
 
-    input {
+    input, select {
       padding: 0.6rem 0.75rem;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -112,7 +112,7 @@
       color: var(--muted);
     }
 
-    input:focus {
+    input:focus, select:focus {
       outline: 2px solid var(--accent);
       outline-offset: 1px;
     }
@@ -180,6 +180,53 @@
     .admin-head-actions {
       display: flex;
       gap: 0.5rem;
+    }
+
+    /* Ordbogsopslag */
+    #dict-lookup {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    #dict-lookup h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    .dict-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    #dict-query {
+      flex: 1 1 220px;
+    }
+
+    #dict-results {
+      margin-top: 0.75rem;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    #dict-results:empty {
+      margin-top: 0;
+    }
+
+    #dict-results ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      max-height: 260px;
+      overflow-y: auto;
+      color: var(--text);
+    }
+
+    #dict-results li {
+      padding: 0.15rem 0;
     }
 
     .toolbar {
@@ -299,6 +346,9 @@
       #search {
         width: 100%;
       }
+      .dict-controls > * {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -334,6 +384,19 @@
           <button id="logout-btn">Log ud</button>
         </div>
       </div>
+
+      <section id="dict-lookup">
+        <h3>Ordbogsopslag</h3>
+        <div class="dict-controls">
+          <input id="dict-query" type="search" placeholder="Skriv ord eller ledetråd...">
+          <select id="dict-mode">
+            <option value="word">Ord → ledetråde</option>
+            <option value="clue">Ledetråd → ord</option>
+          </select>
+          <button id="dict-search-btn" type="button" class="primary">Søg</button>
+        </div>
+        <div id="dict-results"></div>
+      </section>
 
       <div class="toolbar">
         <div class="filters">
@@ -512,6 +575,51 @@
       if (error) showError(error.message);
       else loadReports();
     };
+
+    async function searchDictionary() {
+      if (!sb) return;
+      const q = document.getElementById('dict-query').value.trim();
+      const mode = document.getElementById('dict-mode').value;
+      const out = document.getElementById('dict-results');
+      if (!q) {
+        out.innerHTML = '';
+        return;
+      }
+
+      out.textContent = 'Søger...';
+
+      const { data, error } = await sb
+        .from('dictionary_pairs')
+        .select('word, clue')
+        .ilike(mode, q)
+        .order(mode === 'word' ? 'clue' : 'word')
+        .limit(100);
+
+      if (error) {
+        out.textContent = `Fejl: ${error.message}`;
+        return;
+      }
+      if (!data.length) {
+        out.textContent = 'Ingen match.';
+        return;
+      }
+
+      out.innerHTML = '';
+      const ul = document.createElement('ul');
+      for (const row of data) {
+        const li = document.createElement('li');
+        li.textContent = mode === 'word'
+          ? `${row.word} → ${row.clue}`
+          : `${row.clue} → ${row.word}`;
+        ul.appendChild(li);
+      }
+      out.appendChild(ul);
+    }
+
+    document.getElementById('dict-search-btn').addEventListener('click', searchDictionary);
+    document.getElementById('dict-query').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') searchDictionary();
+    });
 
     document.querySelectorAll('.filters button').forEach((btn) => {
       btn.addEventListener('click', () => {

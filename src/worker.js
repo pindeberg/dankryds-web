@@ -39,25 +39,130 @@ export default {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DanKryds – Duelinvitation</title>
+  <title>Duel-invitation i DanKryds</title>
+  <meta name="description" content="Du er inviteret til en 1-mod-1 krydsord-duel i DanKryds. Brug invitationskoden i appen for at spille med." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f6f7f9; color: #1a1d21; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 16px; }
-    .card { background: #fff; max-width: 400px; width: 100%; padding: 28px 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; }
-    h1 { font-size: 1.4rem; margin: 0 0 8px; }
-    p { color: #525866; line-height: 1.5; margin: 0 0 20px; }
-    .code-box { background: #f0f2f5; font-family: monospace; font-size: 1.25rem; font-weight: 700; letter-spacing: 1px; padding: 12px; border-radius: 10px; margin-bottom: 16px; user-select: all; }
-    .btn { display: block; width: 100%; box-sizing: border-box; padding: 13px 16px; border-radius: 10px; font-size: 1rem; font-weight: 600; text-decoration: none; border: none; cursor: pointer; margin-bottom: 10px; }
-    .btn-primary { background: #2563eb; color: #fff; }
-    .btn-secondary { background: #e5e7eb; color: #1a1d21; }
+    :root {
+      --bg: #f6f1e7;
+      --surface: #efe7d8;
+      --surface-elevated: #faf7f0;
+      --text: #1f1b16;
+      --muted: #5c5346;
+      --accent: #1d4d3e;
+      --accent-hover: #14382d;
+      --accent-text: #faf7f0;
+      --border: #dcd1be;
+      --shadow: 0 10px 28px rgba(31, 27, 22, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131c19;
+        --surface: #1b2723;
+        --surface-elevated: #23322d;
+        --text: #f0e8d8;
+        --muted: #b0a899;
+        --accent: #c59b48;
+        --accent-hover: #d8af5b;
+        --accent-text: #131c19;
+        --border: #2c3d37;
+        --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.55;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+    p {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 0.96rem;
+    }
+    .code-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      user-select: all;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background-color 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-elevated); color: var(--text); border-color: var(--border); }
+    .fallback {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .fallback a { color: var(--accent); text-underline-offset: 3px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Du er udfordret i DanKryds!</h1>
-    <p>Åbn duellen direkte i appen, eller kopiér koden og indtast den under <strong>Dueller → Deltag via kode</strong>.</p>
+    <div class="brand">DanKryds</div>
+    <h1>Du er inviteret til 1-mod-1 Duel</h1>
+    <p>Åbn duellen direkte i appen, eller kopiér koden og indtast den under <strong>1-mod-1 Dueller → Deltag via kode</strong>.</p>
     <div class="code-box">${safeCode}</div>
     <a class="btn btn-primary" href="dankryds://duel/${safeCode}">Åbn i DanKryds</a>
-    <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('${safeCode}'); this.textContent='Kode kopieret!'">Kopiér kode</button>
+    <button class="btn btn-secondary" type="button" onclick="navigator.clipboard.writeText('${safeCode}'); this.textContent='Kode kopieret!'">Kopiér kode</button>
+    <div class="fallback">
+      Har du ikke DanKryds endnu? Appen kommer snart til Android – <a href="/">læs mere og få besked ved lancering</a>.
+    </div>
   </div>
 </body>
 </html>`;

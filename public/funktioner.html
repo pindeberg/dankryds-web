@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funktioner &amp; regler i DanKryds – Pilkryds, 1-mod-1 duel og A4-print</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Lær funktioner og regler i DanKryds: fire sværhedsgrader, 31 dages arkiv, dansk tastatur, lyst og mørkt tema, 1-mod-1 duel med point og pas-regel samt A4-udskrift.">
+  <script>
+    (function () {
+      const t = localStorage.getItem('dankryds-theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html">DanKryds</a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Hovedmenu">
+          <a href="index.html">Forside</a>
+          <a href="funktioner.html" aria-current="page">Funktioner &amp; regler</a>
+          <a href="about.html">Om &amp; FAQ</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Vælg farvetema">
+          <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-value="light" aria-pressed="false">Lys</button>
+          <button type="button" data-theme-value="dark" aria-pressed="false">Mørk</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-intro">
+      <span class="eyebrow">Alt om spillet</span>
+      <h1>Funktioner &amp; regler i DanKryds</h1>
+      <p class="lead">DanKryds samler klassiske danske pilkryds med gennemtænkte detaljer til mobilen – og giver dig samtidig mulighed for at tage opgaven med over på papir.</p>
+    </section>
+
+    <section class="content-stack">
+      <article class="card feature-split">
+        <div>
+          <h2>1. Pilkryds på skærmen – bygget til dansk</h2>
+          <ul>
+            <li><strong>Ledetråde i felterne:</strong> Hver ledetråd bor direkte i gitteret med en pil (<code>→</code>, <code>↓</code>, <code>↳</code>, <code>↴</code>). Nogle felter er delt i to med både en øvre og en nedre ledetråd.</li>
+            <li><strong>Aktiv ledetrådsbjælke:</strong> Øverst ser du altid den aktuelle ledetråd i stor skrift med retning og antal bogstaver.</li>
+            <li><strong>Dansk tastatur indbygget:</strong> Fuldt tastatur med <strong>Æ</strong>, <strong>Ø</strong> og <strong>Å</strong> i bunden af skærmen, så systemtastaturet aldrig dækker gitteret.</li>
+            <li><strong>Smidig navigation &amp; zoom:</strong> Knib for at zoome ind, tryk på et krydsfelt for at skifte mellem vandret og lodret, brug <em>Auto-spring</em> og ret naturligt med intelligent Backspace.</li>
+            <li><strong>Tjek fejl &amp; ledetråds-flag:</strong> Pæren i toppen markerer eventuelle forkerte bogstaver, tandhjulet lader dig nulstille et bræt, og flaget i ledetrådsbjælken lader dig indberette uklare ledetråde.</li>
+            <li><strong>Lyst &amp; mørkt tema:</strong> Vælg mellem <strong>Lyst tema</strong>, <strong>Mørkt tema</strong> eller <strong>Følg systemet</strong>.</li>
+            <li><strong>Offline-first &amp; reklamefri:</strong> Dagens opgaver, de seneste 30 dage og en fremadrettet buffer gemmes lokalt, så du kan spille uden net og uden reklamer.</li>
+          </ul>
+        </div>
+        <div class="phone-frame phone-sm">
+          <img class="shot-light" src="img/play-light.webp" alt="DanKryds spilskærm i lyst tema med aktiv ledetråd øverst og dansk tastatur nederst." loading="lazy">
+          <img class="shot-dark" src="img/play-dark.webp" alt="DanKryds spilskærm i mørkt tema med aktiv ledetråd øverst og dansk tastatur nederst." loading="lazy">
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>2. Fire sværhedsgrader &amp; 31 dages arkiv</h2>
+        <p>Hver dag ved midnat ligger fire nye danske pilkryds klar, og du har altid adgang til dagens opgaver plus de seneste 30 dage bagud (31 dage i alt).</p>
+        <div class="level-table-wrap">
+          <table class="level-table">
+            <thead>
+              <tr>
+                <th>Sværhedsgrad</th>
+                <th>Beskrivelse</th>
+                <th>Bræt &amp; målgruppe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Let</strong></td>
+                <td>Dagligdags ord og ligetil ledetråde</td>
+                <td>Kompakt bræt (fx 6×8) – til hurtig pause, opvarmning og 1-mod-1 duel</td>
+              </tr>
+              <tr>
+                <td><strong>Mellem</strong></td>
+                <td>Kendte ord og lidt mere variation</td>
+                <td>Mellemstort bræt (fx 9×11) – til hverdagens kaffepause</td>
+              </tr>
+              <tr>
+                <td><strong>Svær</strong></td>
+                <td>Sjældnere ord og færre lette indgange</td>
+                <td>Stort bræt – til dig, der gerne vil tænke lidt længere</td>
+              </tr>
+              <tr>
+                <td><strong>Skrap</strong></td>
+                <td>Mere kant, geografi og paratviden</td>
+                <td>Større udfordring – til garvede krydsordsløsere</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card feature-split">
+        <div>
+          <h2>3. 1-mod-1 Duel – sådan spiller I</h2>
+          <p>Udfordr en ven på et fælles bræt, uden at I behøver sidde online samtidig:</p>
+          <ol>
+            <li><strong>Start eller deltag:</strong> Tryk på <strong>Ny duel</strong>, vælg <strong>6×8 (Hurtig duel)</strong> eller <strong>7×9 (Standard duel)</strong>, og del linket eller koden (fx <code>KRYDS-4829</code>). Har du fået en kode, trykker du på <strong>Deltag via kode</strong>. Det kræver kun et valgfrit kaldenavn.</li>
+            <li><strong>Skiftes til at svare:</strong> I ser det samme bræt og lægger ét ord ind ad gangen. Før du sender ordet, ser du præcis, hvor mange point det giver.</li>
+            <li><strong>Pointsystem:</strong> <strong>+10 point</strong> pr. nyt, tomt bogstavfelt du udfylder korrekt, <strong>+15 point</strong> i fast ordbonus for at færdiggøre ordet, og <strong>−10 point</strong> hvis ordet er forkert.</li>
+            <li><strong>Pas &amp; hjælpebogstav:</strong> Sidder du fast, kan du melde <strong>Pas</strong> uden at miste point. Melder I pas to gange i træk, afsløres et tilfældigt tomt bogstav automatisk (0 point til begge).</li>
+            <li><strong>72 timer pr. træk &amp; revanche:</strong> Hver spiller har 72 timer til sit træk, får besked når det er sin tur, og kan starte revanche med ét tryk efter kampen.</li>
+          </ol>
+        </div>
+        <div class="phone-frame phone-sm">
+          <img src="img/duel-lobby.webp" alt="Skærmbillede af 1-mod-1 Duellobbyen i DanKryds med kampstatistik og aktive dueller." loading="lazy">
+        </div>
+      </article>
+
+      <article class="card feature-split">
+        <div>
+          <h2>4. Udskriv på A4 eller gem som PDF</h2>
+          <ol>
+            <li>Åbn det krydsord, du vil have på papir (uanset om du allerede er begyndt på mobilen).</li>
+            <li>Tryk på <strong>printerikonet</strong> i topbjælken.</li>
+            <li>Vælg din printer eller <strong>Gem som PDF</strong> i ISO A4-format.</li>
+          </ol>
+          <p style="margin-top: 0.75rem;">DanKryds tilpasser automatisk stående eller liggende retning til brættet, udelader dine eventuelle bogstaver og genererer en skarp, sort-hvid A4-side med vektorgrafik og dansk orddeling i ledetrådene.</p>
+        </div>
+        <div class="phone-frame phone-sm">
+          <img src="img/print-a4.webp" alt="Forhåndsvisning af en blank sort-hvid A4-udskrift fra DanKryds klar til print eller PDF." loading="lazy">
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <p>Spørgsmål eller tidlig adgang? Skriv til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a></p>
+      <p><a href="index.html">Forside</a> · <a href="about.html">Om &amp; FAQ</a> · <a href="privacy.html">Privatlivspolitik</a></p>
+    </footer>
+  </main>
+</body>
+</html>

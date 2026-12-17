@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privatlivspolitik – DanKryds</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Privatlivspolitik for DanKryds: lokal lagring af krydsord, anonym profil til 1-mod-1 duel og fejlindberetninger uden persondata.">
   <script>
     (function () {
       const t = localStorage.getItem('dankryds-theme');
@@ -22,10 +23,10 @@
       <a class="brand" href="index.html">DanKryds</a>
       <div class="nav-group">
         <nav class="nav-links" aria-label="Hovedmenu">
-        <a href="index.html">Forside</a>
-        <a href="about.html">Om</a>
-        <a href="privacy.html" aria-current="page">Privatliv</a>
-      </nav>
+          <a href="index.html">Forside</a>
+          <a href="funktioner.html">Funktioner &amp; regler</a>
+          <a href="about.html">Om &amp; FAQ</a>
+        </nav>
         <div class="theme-switch" role="group" aria-label="Vælg farvetema">
           <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>
           <button type="button" data-theme-value="light" aria-pressed="false">Lys</button>
@@ -34,20 +35,35 @@
       </div>
     </header>
 
-    <h1>Privatlivspolitik for DanKryds</h1>
-    <p><em>Sidst opdateret: December 2026</em></p>
+    <section class="page-intro">
+      <h1>Privatlivspolitik for DanKryds</h1>
+      <p class="lead"><em>Sidst opdateret: December 2026</em></p>
+    </section>
 
-    <h2>1. Dataindsamling</h2>
-    <p>DanKryds indsamler ikke personhenførbare oplysninger (navn, e-mail eller placering) for at bruge appen. Spilfremskridt gemmes lokalt på din enhed.</p>
+    <section class="content-stack">
+      <article class="card">
+        <h2>1. Dataindsamling og lokal lagring</h2>
+        <p>DanKryds indsamler ikke personhenførbare oplysninger som navn, e-mail eller placering for at bruge appen. Dine daglige krydsord, indtastninger, indstillinger og statistik gemmes lokalt på din enhed.</p>
+      </article>
 
-    <h2>2. Netværk og fejlindberetning</h2>
-    <p>Appen henter daglige krydsord og ordbogsopdateringer fra vores server. Hvis du indsender en fejlrapport på en ledetråd, sendes kun selve rapporten uden personlige data.</p>
+      <article class="card">
+        <h2>2. 1-mod-1 Duel og notifikationer</h2>
+        <p>Hvis du vælger at bruge 1-mod-1 Duel, oprettes der en anonym spilprofil knyttet til dit valgte kaldenavn. Hvis du giver tilladelse til notifikationer, gemmes en enheds-token (FCM), udelukkende så du kan få besked, når det er din tur i en duel.</p>
+      </article>
 
-    <h2>3. Kontakt</h2>
-    <p>Har du spørgsmål til privatlivspolitikken, kan du skrive til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a>.</p>
+      <article class="card">
+        <h2>3. Netværk og fejlindberetning</h2>
+        <p>Appen henter daglige krydsord og ordbogsopdateringer fra vores server. Hvis du indsender en fejlrapport på en ledetråd, sendes kun selve rapporten og en anonym enhedsnøgle for at undgå duplikater – uden personlige data.</p>
+      </article>
+
+      <article class="card">
+        <h2>4. Kontakt</h2>
+        <p>Har du spørgsmål til privatlivspolitikken, kan du skrive til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a>.</p>
+      </article>
+    </section>
 
     <footer>
-      <p><a href="index.html">← Tilbage til forsiden</a></p>
+      <p><a href="index.html">Forside</a> · <a href="funktioner.html">Funktioner &amp; regler</a> · <a href="about.html">Om &amp; FAQ</a></p>
     </footer>
   </main>
 </body>

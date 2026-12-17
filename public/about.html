@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Om DanKryds – Daglige danske pilkryds til Android</title>
+  <title>Om DanKryds &amp; ofte stillede spørgsmål</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Læs om tankerne bag DanKryds, de danske sprogkilder og teknologien bag appen.">
+  <meta name="description" content="Læs om tanken bag DanKryds, den danske ordbog med over 22.500 ord og 37.000+ ledetrådspar, samt svar på ofte stillede spørgsmål om Android-lancering, duel og A4-udskrift.">
   <script>
     (function () {
       const t = localStorage.getItem('dankryds-theme');
@@ -24,8 +24,8 @@
       <div class="nav-group">
         <nav class="nav-links" aria-label="Hovedmenu">
           <a href="index.html">Forside</a>
-          <a href="about.html" aria-current="page">Om</a>
-          <a href="privacy.html">Privatliv</a>
+          <a href="funktioner.html">Funktioner &amp; regler</a>
+          <a href="about.html" aria-current="page">Om &amp; FAQ</a>
         </nav>
         <div class="theme-switch" role="group" aria-label="Vælg farvetema">
           <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>
@@ -35,42 +35,92 @@
       </div>
     </header>
 
-    <section class="hero" style="margin-bottom: 2.5rem;">
+    <section class="page-intro">
+      <span class="eyebrow">Historien &amp; spørgsmål</span>
       <h1>Om DanKryds</h1>
-      <p class="lead">Skabt ud fra ønsket om en dansk krydsordsapp uden støj, blinkende reklamer og tilfældige maskinoversættelser.</p>
+      <p class="lead">Skabt ud fra ønsket om en dansk krydsordsapp, der føles lige så rolig og gennemført som et godt krydsord i papiravisen – uden reklamer, støj og kontotvang.</p>
     </section>
 
-    <section class="features" style="grid-template-columns: 1fr; margin-bottom: 2.5rem;">
-      <div class="card">
+    <section class="content-stack">
+      <article class="card">
         <h2>Tanken bag appen</h2>
         <p>En god pilkryds handler om ro, fordybelse og glæden ved det danske sprog. DanKryds er bygget fra bunden til at give en hurtig og behagelig oplevelse på Android, hvor opmærksomheden får lov til at blive på ordene og ledetrådene – både i dagslys og om aftenen.</p>
-      </div>
+        <p>Krydsord er for mange et fast pusterum i hverdagen. Derfor er DanKryds tænkt som en helt gratis og reklamefri oplevelse uden fuldskærmsreklamer, ventetider eller krav om at oprette en konto først.</p>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <h2>Sproglige kilder og ordbog</h2>
-        <p style="margin-bottom: 0.75rem;">Kernen i DanKryds er en specialbygget dansk krydsordsordbog med titusindvis af kvalitetssikrede ord- og ledetrådspar. Ordbogen bygger på anerkendte danske sprogdata og bidrag:</p>
+        <p>Kernen i DanKryds er en specialbygget dansk krydsordsordbog med over <strong>22.500 unikke danske ord</strong> og over <strong>37.000 kvalitetssikrede ord- og ledetrådspar</strong> (fordelt på mere end <strong>20.500 unikke ledetråde</strong>). Ordbogen bygger på anerkendte danske sprogdata og bidrag:</p>
         <ul>
           <li><strong>Det Centrale Ordregister (COR / COR.SEM):</strong> Grundlag for bøjningsformer, ordklasser og semantiske oplysninger.</li>
           <li><strong>DanNet:</strong> Dansk leksikalsk-semantisk ordnet brugt til betydningsrelationer og overbegreber.</li>
-          <li><strong>Samarbejde og bidrag:</strong> Kuraterede danske ordpar og inspiration fra bl.a. <a href="https://krydsordsvar.dk" target="_blank" rel="noopener">krydsordsvar.dk</a> samt indberetninger fra brugere.</li>
+          <li><strong>Kuratering og brugerbidrag:</strong> Kuraterede danske ordpar, geografi og paratviden samt løbende indberetninger fra brugere direkte i appen.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <h2>Teknologien og værktøjerne bag</h2>
-        <p style="margin-bottom: 0.75rem;">DanKryds kombinerer moderne app-udvikling med automatiseret databehandling og AI-støttet kvalitetssikring:</p>
+        <p>DanKryds kombinerer moderne app-udvikling med automatiseret databehandling og AI-støttet kvalitetssikring:</p>
         <ul>
           <li><strong>Googles udviklerværktøjer:</strong> Udviklet i <em>Android Studio</em> med <em>Kotlin</em> og <em>Jetpack Compose</em> for en hurtig og moderne brugerflade.</li>
           <li><strong>Data og krydsordsmotor:</strong> <em>Python</em> til sprogbehandling og generering af krydsord samt <em>SQLite</em> til hurtig lokal offline-ordbog i appen.</li>
-          <li><strong>Drift og infrastruktur:</strong> <em>GitHub</em> og <em>GitHub Actions</em> til versionsstyring og automatisk opbygning af daglige opgaver, <em>Supabase</em> til synkronisering og fejlindberetninger samt <em>Cloudflare Workers</em> til hosting af DanKryds.dk.</li>
+          <li><strong>Drift og infrastruktur:</strong> <em>GitHub</em> og <em>GitHub Actions</em> til versionsstyring og automatisk opbygning af daglige opgaver, <em>Supabase</em> til synkronisering, dueller og fejlindberetninger samt <em>Cloudflare Workers</em> til hosting af dankryds.dk.</li>
           <li><strong>AI-assistance:</strong> Generativ AI er brugt som aktiv sparringspartner til kodearkitektur, fejlsøgning samt sproglig validering og finpudsning af ledetråde.</li>
         </ul>
-      </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">Ofte stillede spørgsmål</h2>
+    <section class="faq-list" aria-label="Ofte stillede spørgsmål">
+      <details class="faq-item">
+        <summary>Hvornår udkommer DanKryds, og hvilke telefoner virker den på?</summary>
+        <p>DanKryds kommer snart til Android. Du kan skrive til os via knappen på forsiden for at få besked ved lancering eller tidlig adgang.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Er DanKryds virkelig helt gratis og uden reklamer?</summary>
+        <p>Ja. DanKryds er helt gratis at bruge og indeholder ingen reklamer – hverken bannere eller videoafbrydelser.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Skal jeg oprette en konto for at spille?</summary>
+        <p>Nej. Du kan åbne appen og løse alle de daglige krydsord med det samme uden e-mail eller adgangskode. Hvis du vil spille 1-mod-1 Duel, vælger du blot et valgfrit kaldenavn.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Kan jeg spille offline – fx i fly, tog eller sommerhus?</summary>
+        <p>Ja. Appen henter automatisk dagens krydsord, de seneste 30 dage og en fremadrettet buffer ned på enheden, så du kan spille helt uden internetforbindelse.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Hvor mange nye krydsord kommer der, og hvor længe ligger de i arkivet?</summary>
+        <p>Der kommer 4 nye opgaver hver dag (Let, Mellem, Svær og Skrap). Du har altid adgang til dagens opgaver plus 30 dage bagud – altså 31 dages krydsord i alt.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Hvordan fungerer 1-mod-1 Duel og pas-reglen?</summary>
+        <p>Den ene opretter en duel (6×8 eller 7×9) og deler et invitationslink eller en kode (fx <code>KRYDS-4829</code>). I skiftes til at indsende ét ord ad gangen med op til 72 timer pr. træk. Sidder I fast, kan I melde Pas uden pointtab – ved to pas i træk afslører appen automatisk ét tilfældigt bogstav for 0 point.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Kan jeg udskrive krydsordene på papir?</summary>
+        <p>Ja. Tryk på printerikonet i toppen af et krydsord for at udskrive en skarp, sort-hvid A4-side eller gemme opgaven som PDF. Udskriften er altid blank uden dine eventuelle bogstaver på skærmen.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Virker DanKryds i mørk tilstand?</summary>
+        <p>Ja. Du kan vælge mellem Lyst tema, Mørkt tema eller lade appen følge telefonens systemindstilling automatisk.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Hvad gør jeg, hvis jeg finder en uklar eller forkert ledetråd?</summary>
+        <p>Tryk på det lille flag-ikon til højre i den aktive ledetrådsbjælke. Så kan du vælge årsag og sende en hurtig melding afsted på få sekunder.</p>
+      </details>
     </section>
 
     <footer>
-      <p>Har du ris, ros eller forslag til nye ledetråde? Skriv til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a></p>
-      <p><a href="index.html">← Tilbage til forsiden</a></p>
+      <p>Har du ris, ros eller lyst til at teste før lancering? Skriv til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a></p>
+      <p><a href="index.html">Forside</a> · <a href="funktioner.html">Funktioner &amp; regler</a> · <a href="privacy.html">Privatlivspolitik</a></p>
     </footer>
   </main>
 </body>

@@ -1,1 +1,137 @@
-<!DOCTYPE html><html lang="da"><head>  <meta charset="UTF-8">  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>DanKryds – Daglige danske pilkryds til Android</title>  <link rel="icon" type="image/svg+xml" href="favicon.svg">  <meta name="description" content="Rene, gennemarbejdede danske pilkryds til Android – nye baner hver dag i fire sværhedsgrader.">  <script>    (function () {      const t = localStorage.getItem('dankryds-theme');      if (t === 'light' || t === 'dark') {        document.documentElement.setAttribute('data-theme', t);      }    })();  </script>  <link rel="stylesheet" href="style.css">  <script src="theme.js" defer></script></head><body>  <main class="container">    <header class="topbar">      <a class="brand" href="index.html">DanKryds</a>      <div class="nav-group">        <nav class="nav-links" aria-label="Hovedmenu">          <a href="index.html" aria-current="page">Forside</a>          <a href="about.html">Om</a>          <a href="privacy.html">Privatliv</a>        </nav>        <div class="theme-switch" role="group" aria-label="Vælg farvetema">          <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>          <button type="button" data-theme-value="light" aria-pressed="false">Lys</button>          <button type="button" data-theme-value="dark" aria-pressed="false">Mørk</button>        </div>      </div>    </header>    <section class="hero-split">      <div class="hero-copy">        <span class="eyebrow">Daglige danske pilkryds</span>        <h1>Ro, fordybelse og ægte dansk sprog.</h1>        <p class="lead">Nye baner hver dag i fire sværhedsgrader – Let, Mellem, Svær &amp; Skrap. Skabt til Android uden støj og reklamer.</p>        <span class="cta coming-soon">Snart på Google Play</span>      </div>      <div class="hero-visual">        <div class="phone-frame">          <img class="shot-light" src="img/play-light.webp" alt="DanKryds pilkryds i lyst tema">          <img class="shot-dark" src="img/play-dark.webp" alt="DanKryds pilkryds i mørkt tema">        </div>      </div>    </section>    <section class="stats-bar" aria-label="Nøgletal fra ordbogen">      <div>        <span class="stat-num">25.600+</span>        <span class="stat-label">Danske opslagsord</span>      </div>      <div>        <span class="stat-num">35.900+</span>        <span class="stat-label">Kvalitetssikrede ledetråde</span>      </div>      <div>        <span class="stat-num">4 niveauer</span>        <span class="stat-label">Let, Mellem, Svær &amp; Skrap</span>      </div>    </section>    <section class="showcase" aria-label="Skærmbilleder fra appen">      <figure class="shot-card">        <div class="phone-frame phone-sm">          <img src="img/menu.webp" alt="Oversigt over datoer og sværhedsgrader" loading="lazy">        </div>        <figcaption>          <h2>Fire sværhedsgrader hver dag</h2>          <p>Vælg mellem hurtige 6×8-baner eller større udfordringer – og hop let tilbage til tidligere dage.</p>        </figcaption>      </figure>      <figure class="shot-card">        <div class="phone-frame phone-sm">          <img src="img/solved.webp" alt="Løst pilkryds i DanKryds" loading="lazy">        </div>        <figcaption>          <h2>Tydeligt og reklamefrit bræt</h2>          <p>Skarp typografi, eget tastatur og direkte ledetråde i felterne – både i lys og mørk tilstand.</p>        </figcaption>      </figure>    </section>    <footer>      <p>Spørgsmål eller support? Skriv til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a></p>      <p><a href="about.html">Om DanKryds</a> · <a href="privacy.html">Privatlivspolitik</a></p>    </footer>  </main></body></html>
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DanKryds – Daglige danske pilkryds til Android | Gratis og reklamefri</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="Løs fire nye danske pilkryds hver dag, udfordr en ven i 1-mod-1 duel eller udskriv på A4. Helt gratis, uden reklamer og uden krav om konto. Kommer snart til Android.">
+  <script>
+    (function () {
+      const t = localStorage.getItem('dankryds-theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html">DanKryds</a>
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Hovedmenu">
+          <a href="index.html" aria-current="page">Forside</a>
+          <a href="funktioner.html">Funktioner &amp; regler</a>
+          <a href="about.html">Om &amp; FAQ</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Vælg farvetema">
+          <button type="button" data-theme-value="system" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-value="light" aria-pressed="false">Lys</button>
+          <button type="button" data-theme-value="dark" aria-pressed="false">Mørk</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-split">
+      <div class="hero-copy">
+        <span class="eyebrow">Kommer snart til Android</span>
+        <h1>Danske pilkryds med ro i hovedet.</h1>
+        <p class="lead">Fire nye krydsord hver dag – lige til morgenkaffen, togturen eller en stille stund på papir. Spil alene i fire sværhedsgrader, dyst mod en ven i 1-mod-1 duel, eller udskriv direkte til A4.</p>
+        <div class="hero-actions">
+          <a class="cta" href="mailto:kontakt@dankryds.dk?subject=Tidlig%20adgang%20til%20DanKryds&amp;body=Hej%20DanKryds%2C%0A%0AJeg%20vil%20gerne%20have%20besked%2C%20n%C3%A5r%20appen%20lanceres%20til%20Android.">Få besked ved lancering</a>
+          <a class="cta cta-secondary" href="funktioner.html">Se funktioner &amp; regler</a>
+        </div>
+        <p class="trust-line">Helt gratis · Ingen reklamer · Ingen krav om konto</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone-frame">
+          <img class="shot-light" src="img/play-light.webp" alt="Skærmbillede af DanKryds i lyst tema, hvor et mellem-pilkryds er i gang med ordet KASSETTE markeret, ledetråden ÆSKE vist øverst og det danske tastatur nederst.">
+          <img class="shot-dark" src="img/play-dark.webp" alt="Skærmbillede af DanKryds i mørkt tema med samme mellem-pilkryds på mørk baggrund, varm guldmarkering af det aktive felt og indbygget dansk tastatur.">
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar" aria-label="Nøgletal fra ordbogen">
+      <div>
+        <span class="stat-num">22.500+</span>
+        <span class="stat-label">Unikke danske ord</span>
+      </div>
+      <div>
+        <span class="stat-num">37.000+</span>
+        <span class="stat-label">Kvalitetssikrede ledetrådspar</span>
+      </div>
+      <div>
+        <span class="stat-num">4 niveauer</span>
+        <span class="stat-label">Let, Mellem, Svær &amp; Skrap</span>
+      </div>
+    </section>
+
+    <section class="pillars" aria-label="Fire korte grunde til at vælge DanKryds">
+      <div class="card">
+        <h2>Fire nye opgaver hver dag</h2>
+        <p>Vælg mellem <strong>Let</strong>, <strong>Mellem</strong>, <strong>Svær</strong> og <strong>Skrap</strong> – og bladr frit i 31 dages arkiv i dit eget tempo.</p>
+      </div>
+      <div class="card">
+        <h2>1-mod-1 Duel i eget tempo</h2>
+        <p>Udfordr en ven på et fælles bræt. I skiftes til at lægge ord ind med op til 72 timer pr. træk.</p>
+      </div>
+      <div class="card">
+        <h2>Udskriv på A4 eller gem som PDF</h2>
+        <p>Foretrækker du blyant og papir? Et enkelt tryk giver en ren, sort-hvid A4-udgave af ethvert bræt.</p>
+      </div>
+      <div class="card">
+        <h2>Gratis, reklamefri og offline-klar</h2>
+        <p>Ingen reklamer, ingen afbrydelser og ingen kontotvang. Dine opgaver hentes på forhånd til fly, tog og sommerhus.</p>
+      </div>
+    </section>
+
+    <section class="showcase-3" aria-label="Skærmbilleder fra DanKryds">
+      <figure class="shot-card">
+        <div class="phone-frame phone-sm">
+          <img src="img/menu.webp" alt="Skærmbillede af forsiden i DanKryds i lyst tema med vandret datovælger, kort for 1-mod-1 Duel samt kort for sværhedsgraderne Let, Mellem med 39 procent udfyldt og Svær." loading="lazy">
+        </div>
+        <figcaption>
+          <h2>Dit daglige overblik</h2>
+          <p>31 dages dato-arkiv, direkte adgang til 1-mod-1 dueller og tydelig status på hver sværhedsgrad.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="phone-frame phone-sm">
+          <img src="img/duel-lobby.webp" alt="Skærmbillede af 1-mod-1 Duellobbyen i DanKryds i mørkt tema med statistikbjælke øverst, knapper til Ny duel og Deltag via kode samt oversigt over aktive dueller." loading="lazy">
+        </div>
+        <figcaption>
+          <h2>1-mod-1 Duel mod venner</h2>
+          <p>Hold styr på igangværende dueller, sejrsstatistik og hvor lang tid der er tilbage til næste træk.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <div class="phone-frame phone-sm">
+          <img src="img/print-a4.webp" alt="Skærmbillede af Androids udskriftsdialog med en blank A4-side fra DanKryds, der viser gitter, ledetråde, retningspile og dato i skarp sort-hvid." loading="lazy">
+        </div>
+        <figcaption>
+          <h2>Klar til blyant og papir</h2>
+          <p>Et enkelt tryk giver en skarp, sort-hvid A4-side – klar til printeren eller til at gemme som PDF.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="cta-banner" aria-label="Tidlig adgang">
+      <h2>Vil du være blandt de første, når DanKryds åbner?</h2>
+      <p>Appen er lige på trapperne til Android. Skriv til os, så giver vi dig en stille og rolig besked, så snart du kan hente DanKryds – eller når vi åbner for de første testspillere.</p>
+      <a class="cta" href="mailto:kontakt@dankryds.dk?subject=Tidlig%20adgang%20til%20DanKryds&amp;body=Hej%20DanKryds%2C%0A%0AJeg%20vil%20gerne%20have%20besked%2C%20n%C3%A5r%20appen%20lanceres%20til%20Android.">Giv mig besked ved lancering</a>
+      <p class="trust-line">Kun én besked ved lancering eller tidlig adgang. Ingen nyhedsbreve og ingen reklamer.</p>
+    </section>
+
+    <footer>
+      <p>Spørgsmål eller tidlig adgang? Skriv til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a></p>
+      <p><a href="funktioner.html">Funktioner &amp; regler</a> · <a href="about.html">Om &amp; FAQ</a> · <a href="privacy.html">Privatlivspolitik</a></p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privatlivspolitik – DanKryds</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Privatlivspolitik for DanKryds: lokal lagring af krydsord, anonym profil til 1-mod-1 duel og fejlindberetninger uden persondata.">
+  <meta name="description" content="Privatlivspolitik for DanKryds (dk.dankryds.app): lokal lagring af krydsord, brug af Supabase og Firebase Cloud Messaging til 1-mod-1 duel samt sletning af data.">
   <script>
     (function () {
       const t = localStorage.getItem('dankryds-theme');
@@ -37,28 +37,36 @@
 
     <section class="page-intro">
       <h1>Privatlivspolitik for DanKryds</h1>
-      <p class="lead"><em>Sidst opdateret: December 2026</em></p>
+      <p class="lead"><em>Sidst opdateret: December 2026 · Gælder for Android-appen DanKryds (dk.dankryds.app)</em></p>
     </section>
 
     <section class="content-stack">
       <article class="card">
-        <h2>1. Dataindsamling og lokal lagring</h2>
-        <p>DanKryds indsamler ikke personhenførbare oplysninger som navn, e-mail eller placering for at bruge appen. Dine daglige krydsord, indtastninger, indstillinger og statistik gemmes lokalt på din enhed.</p>
+        <h2>1. Lokal lagring og generel brug</h2>
+        <p>DanKryds kræver ikke kontooprettelse med navn eller e-mail for at spille. Dine daglige krydsord, indtastninger, indstillinger og statistik gemmes som udgangspunkt lokalt på din enhed. Appen indeholder ingen reklamer, og vi sælger ikke dine oplysninger.</p>
       </article>
 
       <article class="card">
-        <h2>2. 1-mod-1 Duel og notifikationer</h2>
-        <p>Hvis du vælger at bruge 1-mod-1 Duel, oprettes der en anonym spilprofil knyttet til dit valgte kaldenavn. Hvis du giver tilladelse til notifikationer, gemmes en enheds-token (FCM), udelukkende så du kan få besked, når det er din tur i en duel.</p>
+        <h2>2. 1-mod-1 Duel, synkronisering og notifikationer</h2>
+        <p>Bruger du 1-mod-1 Duel (eller onlinesynkronisering), oprettes der en anonym spilprofil med et internt bruger-id, dit valgte kaldenavn og dine dueltræk. Data lagres hos vores backend-udbyder <strong>Supabase</strong>, udelukkende for at afvikle spillet.</p>
+        <p>Til push-notifikationer ved tur i duel bruger appen <strong>Google Firebase Cloud Messaging (FCM)</strong>. Her behandles en enheds-token og tekniske Firebase-installations-id'er, så notifikationer kan leveres. Du kan til enhver tid slå notifikationer fra i telefonens systemindstillinger.</p>
       </article>
 
       <article class="card">
         <h2>3. Netværk og fejlindberetning</h2>
-        <p>Appen henter daglige krydsord og ordbogsopdateringer fra vores server. Hvis du indsender en fejlrapport på en ledetråd, sendes kun selve rapporten og en anonym enhedsnøgle for at undgå duplikater – uden personlige data.</p>
+        <p>Appen henter daglige krydsord og ordbogsopdateringer via internettet. Hvis du sender en fejlrapport på en ledetråd, gemmes selve rapporten samt et anonymt enheds-id for at begrænse duplikater. Undlad at skrive personlige oplysninger i eventuelle fritekstfelter.</p>
+        <p>Al datatrafik mellem appen, Supabase og Firebase krypteres under transport (HTTPS/TLS).</p>
       </article>
 
       <article class="card">
-        <h2>4. Kontakt</h2>
-        <p>Har du spørgsmål til privatlivspolitikken, kan du skrive til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a>.</p>
+        <h2>4. Opbevaring og sletning af data</h2>
+        <p>Lokale spil og indstillinger kan du selv fjerne ved at rydde appens data eller afinstallere appen. Oplysninger om en duelprofil, tilhørende duelhistorik og FCM-token opbevares kun, så længe de er nødvendige for funktionen.</p>
+        <p>Ønsker du at få slettet serverlagrede data (fx din anonyme duelprofil, FCM-token eller en fejlrapport), kan du skrive til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a> og oplyse dit kaldenavn og eventuel duelkode, så vi kan finde og slette registreringen. Du kan også anmode om indsigt eller sletning efter gældende databeskyttelsesregler.</p>
+      </article>
+
+      <article class="card">
+        <h2>5. Dataansvarlig og kontakt</h2>
+        <p>Dataansvarlig for DanKryds er <strong>DanKryds</strong>. Har du spørgsmål til privatlivspolitikken eller håndtering af data, kan du skrive til <a href="mailto:kontakt@dankryds.dk">kontakt@dankryds.dk</a>.</p>
       </article>
     </section>
 

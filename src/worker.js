@@ -3,7 +3,7 @@ const ASSET_LINKS = [
     relation: ["delegate_permission/common.handle_all_urls"],
     target: {
       namespace: "android_app",
-      "package_name": "dk.dankryds.app",
+      package_name: "dk.dankryds.app",
       sha256_cert_fingerprints: [
         "56:54:3A:41:1B:F0:D5:EA:97:E0:1D:AF:24:2F:EB:B3:AF:48:29:01:EF:42:2E:E3:AC:ED:FF:ED:98:BF:A2:3C",
         "7D:F7:A1:19:BA:98:E3:44:71:35:33:B1:3B:DF:04:88:30:F6:A6:B9:46:9C:92:2D:CB:95:4A:07:52:65:32:73"
@@ -11,6 +11,22 @@ const ASSET_LINKS = [
     }
   }
 ];
+
+const DUEL_HEADERS = {
+  "Cache-Control": "no-store",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff"
+};
+
+function badDuelRequest() {
+  return new Response("Ugyldigt duellink.", {
+    status: 400,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      ...DUEL_HEADERS
+    }
+  });
+}
 
 export default {
   async fetch(request, env) {
@@ -27,12 +43,20 @@ export default {
     }
 
     if (url.pathname.startsWith("/duel/")) {
-      const rawCode = decodeURIComponent(url.pathname.slice("/duel/".length)).trim();
-      const safeCode = rawCode.replace(/[^a-zA-Z0-9_-]/g, "");
-
-      if (!safeCode) {
-        return new Response("Ugyldigt duellink.", { status: 400 });
+      let rawCode;
+      try {
+        rawCode = decodeURIComponent(url.pathname.slice("/duel/".length))
+          .trim()
+          .replace(/\/+$/, "");
+      } catch {
+        return badDuelRequest();
       }
+
+      if (!/^[a-zA-Z0-9_-]{1,64}$/.test(rawCode)) {
+        return badDuelRequest();
+      }
+
+      const safeCode = rawCode;
 
       const html = `<!DOCTYPE html>
 <html lang="da">
@@ -159,11 +183,25 @@ export default {
     <p>Åbn duellen direkte i appen, eller kopiér koden og indtast den under <strong>1-mod-1 Dueller → Deltag via kode</strong>.</p>
     <div class="code-box">${safeCode}</div>
     <a class="btn btn-primary" href="dankryds://duel/${safeCode}">Åbn i DanKryds</a>
-    <button class="btn btn-secondary" type="button" onclick="navigator.clipboard.writeText('${safeCode}'); this.textContent='Kode kopieret!'">Kopiér kode</button>
+    <button class="btn btn-secondary" type="button" id="copy-btn" data-code="${safeCode}">Kopiér kode</button>
     <div class="fallback">
       Har du ikke DanKryds endnu? Appen kommer snart til Android – <a href="/">læs mere og få besked ved lancering</a>.
     </div>
   </div>
+  <script>
+    const btn = document.getElementById("copy-btn");
+    btn.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error("Clipboard API unavailable");
+        }
+        await navigator.clipboard.writeText(btn.dataset.code);
+        btn.textContent = "Kode kopieret!";
+      } catch {
+        btn.textContent = "Markér og kopiér koden ovenfor";
+      }
+    });
+  </script>
 </body>
 </html>`;
 
@@ -171,7 +209,7 @@ export default {
         status: 200,
         headers: {
           "Content-Type": "text/html; charset=utf-8",
-          "Cache-Control": "no-store"
+          ...DUEL_HEADERS
         }
       });
     }

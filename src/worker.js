@@ -3,7 +3,7 @@ const ASSET_LINKS = [
     relation: ["delegate_permission/common.handle_all_urls"],
     target: {
       namespace: "android_app",
-      package_name: "com.example.krydsord",
+      "package_name": "dk.dankryds.app",
       sha256_cert_fingerprints: [
         "56:54:3A:41:1B:F0:D5:EA:97:E0:1D:AF:24:2F:EB:B3:AF:48:29:01:EF:42:2E:E3:AC:ED:FF:ED:98:BF:A2:3C",
         "7D:F7:A1:19:BA:98:E3:44:71:35:33:B1:3B:DF:04:88:30:F6:A6:B9:46:9C:92:2D:CB:95:4A:07:52:65:32:73"
